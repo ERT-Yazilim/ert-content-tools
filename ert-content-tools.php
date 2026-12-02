@@ -76,7 +76,7 @@ add_action('admin_menu', function() {
     );
 
     add_submenu_page(
-        'options-general.php',
+        'ert-content-tools-settings',
         __('ERT Smoke Test Checklist', 'ert-content-tools'),
         __('ERT Smoke Test Checklist', 'ert-content-tools'),
         'manage_options',
@@ -244,7 +244,7 @@ function ert_content_tools_settings_page() {
                 <?php endforeach; ?>
             </div>
 
-            <h2><?php _e('Default Settings', 'ert-content-tools'); ?></h2>
+            <h2><?php esc_html_e('Default Settings', 'ert-content-tools'); ?></h2>
             <?php
             $defaults = get_option('ert_content_tools_defaults', [
                 'alert_type' => 'info',
@@ -303,7 +303,7 @@ function ert_content_tools_settings_page() {
                 <input type="color" id="progress_text_color" name="ert_content_tools_defaults[progress_text_color]" value="<?php echo esc_attr(!empty($defaults['progress_text_color']) ? $defaults['progress_text_color'] : '#ffffff'); ?>">
             </div>
 
-            <h2><?php _e('Global Settings', 'ert-content-tools'); ?></h2>
+            <h2><?php esc_html_e('Global Settings', 'ert-content-tools'); ?></h2>
             <?php $global_class = get_option('ert_content_tools_global_class', ''); ?>
             <div class="settings-defaults">
                 <label for="global_class"><?php esc_html_e('Global CSS Class Prefix', 'ert-content-tools'); ?></label>

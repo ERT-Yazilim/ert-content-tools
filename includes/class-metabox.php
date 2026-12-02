@@ -26,13 +26,13 @@ class ERT_Content_Tools_Metabox {
     public function save($post_id) {
         if (
             !isset($_POST['ert_content_tools_metabox_nonce']) ||
-            !wp_verify_nonce($_POST['ert_content_tools_metabox_nonce'], 'ert_content_tools_metabox_nonce')
+            !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['ert_content_tools_metabox_nonce'])), 'ert_content_tools_metabox_nonce')
         ) {
             return;
         }
         if (isset($_POST['content_tools_tags'])) {
-            $raw = wp_unslash($_POST['content_tools_tags']);
-            update_post_meta($post_id, '_content_tools_tags', sanitize_text_field($raw));
+            $raw = sanitize_text_field(wp_unslash($_POST['content_tools_tags']));
+            update_post_meta($post_id, '_content_tools_tags', $raw);
         }
     }
 }
